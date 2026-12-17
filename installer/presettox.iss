@@ -49,9 +49,9 @@ Name: "fr"; MessagesFile: "compiler:Languages\French.isl"
 
 [Messages]
 en.WelcomeLabel1=Welcome to Presettox
-en.WelcomeLabel2=This will install [name/ver] on your computer.%n%nApply your Lightroom mobile presets (DNG, XMP) to any photo, with a live before / after preview, then export in one click.%n%nClose other applications before continuing.
+en.WelcomeLabel2=This will install [name/ver] on your computer.%n%nApply your Lightroom mobile presets (DNG, XMP) to any photo, with a live before / after preview, then export in one click.%n%nPresettox is independent software, not affiliated with or endorsed by Adobe. Adobe and Lightroom are trademarks of Adobe Inc.%n%nClose other applications before continuing.
 fr.WelcomeLabel1=Bienvenue dans Presettox
-fr.WelcomeLabel2=Cet assistant va installer [name/ver] sur votre ordinateur.%n%nAppliquez vos presets Lightroom mobile (DNG, XMP) à toutes vos photos, avec un aperçu avant / après en direct, puis exportez en un clic.%n%nFermez les autres applications avant de continuer.
+fr.WelcomeLabel2=Cet assistant va installer [name/ver] sur votre ordinateur.%n%nAppliquez vos presets Lightroom mobile (DNG, XMP) à toutes vos photos, avec un aperçu avant / après en direct, puis exportez en un clic.%n%nPresettox est un logiciel indépendant, non affilié à Adobe et non approuvé par Adobe. Adobe et Lightroom sont des marques d'Adobe Inc.%n%nFermez les autres applications avant de continuer.
 en.FinishedHeadingLabel=Presettox is ready
 fr.FinishedHeadingLabel=Presettox est prêt
 en.FinishedLabel=Presettox has been installed. Drop your photos and your .dng / .xmp presets into the window to get started.

@@ -15,6 +15,8 @@
   &nbsp;·&nbsp; No admin rights needed
 </p>
 
+>  **Not an Adobe product.** Presettox is independent software. It is not made, affiliated with or endorsed by Adobe. Adobe and Lightroom are trademarks of Adobe Inc., used here only to say which preset files Presettox can open.
+
 <p align="center">
   <img src="docs/screenshots/before-after-split.png" alt="Presettox: before / after split view with the Warm Film preset" />
 </p>
@@ -99,3 +101,5 @@ To change the version, edit `version` in `package.json` and `AppVersion` in `ins
 ---
 
 © Presettox. All rights reserved.
+
+Presettox is not affiliated with, sponsored or endorsed by Adobe Inc. Adobe and Lightroom are registered trademarks or trademarks of Adobe Inc. in the United States and/or other countries. All other trademarks belong to their owners.

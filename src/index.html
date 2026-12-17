@@ -12,6 +12,8 @@
     <header id="topbar">
       <div class="brand"><span class="logo"><img src="icon.svg" alt="" /></span><span class="brand-name">Presettox</span><span class="module">Develop</span></div>
       <div class="top-actions">
+        <button class="btn icon-only" id="btn-about" title="About Presettox" aria-label="About Presettox">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 11v6M12 7.5v.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
         <button class="btn" id="btn-import-photos" title="Import photos (Ctrl+O)">
           <svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z M4 15l4-4 4 4 3-3 5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Photos</button>
         <button class="btn" id="btn-import-presets" title="Import DNG / XMP presets (Ctrl+P)">
@@ -59,6 +61,7 @@
                 <button class="btn primary" id="empty-photos">Import photos</button>
                 <button class="btn" id="empty-presets">Import presets</button>
               </div>
+              <p class="legal">Independent software · not affiliated with or endorsed by Adobe.</p>
             </div>
           </div>
           <div id="drop-overlay" hidden><div>Drop to import</div></div>
@@ -117,6 +120,23 @@
         <button class="btn" id="ex-cancel">Cancel</button>
         <button class="btn primary" id="ex-go">Export</button>
       </div>
+    </div>
+  </div>
+
+  <!-- About / not-an-Adobe-product notice (also shown once at first launch) -->
+  <div id="about" hidden>
+    <div class="dialog about-dialog" role="dialog" aria-labelledby="about-title">
+      <div class="dialog-body about-body">
+        <img src="icon.svg" alt="" class="about-icon" />
+        <div class="about-name" id="about-title">Presettox <span class="muted">1.0.0</span></div>
+        <p>Apply your Lightroom mobile presets (.dng, .xmp, .lrtemplate) to any photo, with a live before / after preview.</p>
+        <div class="notice">
+          <b>Not an Adobe product</b>
+          <p>Presettox is independent software. It is not made, affiliated with or endorsed by Adobe. Adobe and Lightroom are trademarks of Adobe Inc.</p>
+          <p>Presettox reads preset files with its own engine, so results are close to Lightroom's but not identical. No Adobe software, account or service is used.</p>
+        </div>
+      </div>
+      <div class="dialog-foot"><button class="btn primary" id="about-ok">Got it</button></div>
     </div>
   </div>
 

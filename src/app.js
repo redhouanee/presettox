@@ -730,6 +730,14 @@ $('ex-choose').onclick = async () => {
   const f = await api.chooseFolder();
   if (f) { state.exportFolder = f; localStorage.setItem('presettox.folder', f); $('ex-folder').textContent = f; }
 };
+// About / "not an Adobe product" notice: shown once at first launch, then from the (i) button
+function openAbout() { $('about').hidden = false; $('about-ok').focus(); }
+function closeAbout() { $('about').hidden = true; localStorage.setItem('presettox.aboutSeen', '1'); }
+$('btn-about').onclick = openAbout;
+$('about-ok').onclick = closeAbout;
+$('about').onclick = (e) => { if (e.target === $('about')) closeAbout(); };
+if (!localStorage.getItem('presettox.aboutSeen')) openAbout();
+
 $('ex-cancel').onclick = () => { exportCancel = true; $('modal').hidden = true; };
 let exportCancel = false;
 $('ex-go').onclick = async () => {
@@ -852,6 +860,7 @@ $('btn-export').onclick = openExport;
 
 // keyboard (Lightroom-like)
 window.addEventListener('keydown', (e) => {
+  if (!$('about').hidden) { if (e.key === 'Escape' || e.key === 'Enter') { e.preventDefault(); closeAbout(); } return; }
   if (!$('modal').hidden) { if (e.key === 'Escape') $('ex-cancel').click(); return; }
   if (e.target.tagName === 'INPUT' && e.target.type !== 'range') return;
   const k = e.key;

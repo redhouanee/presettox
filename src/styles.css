@@ -16,7 +16,7 @@
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); overflow: hidden;
-  font-family: "Segoe UI", "Adobe Clean", system-ui, sans-serif; user-select: none; }
+  font-family: "Segoe UI", system-ui, sans-serif; user-select: none; }
 button { font: inherit; color: inherit; }
 input, select { font: inherit; color: var(--text); }
 svg { width: 16px; height: 16px; flex: none; }
@@ -168,7 +168,7 @@ input[type=range]:active::-webkit-slider-thumb { background: var(--accent); }
 .cell:hover .x { display: block; }
 
 /* ---------- dialog / menus ---------- */
-#modal { position: fixed; inset: 0; background: rgba(0,0,0,.55); display: grid; place-items: center; z-index: 50; }
+#modal, #about { position: fixed; inset: 0; background: rgba(0,0,0,.55); display: grid; place-items: center; z-index: 50; }
 .dialog { width: 420px; background: var(--panel); border: 1px solid #3a3a3a; border-radius: 8px; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
 .dialog-head { padding: 14px 18px; font-size: 14px; font-weight: 600; color: var(--text-hi); border-bottom: 1px solid var(--line); }
 .dialog-body { padding: 14px 18px; display: grid; gap: 12px; }
@@ -181,6 +181,17 @@ input[type=range]:active::-webkit-slider-thumb { background: var(--accent); }
 .folder span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; direction: rtl; text-align: left; }
 .bar { height: 4px; background: #111; border-radius: 2px; overflow: hidden; margin-bottom: 6px; }
 #ex-bar { height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+
+.btn.icon-only { padding: 0; width: 30px; justify-content: center; }
+.btn.icon-only svg { margin: 0; }
+.legal { margin-top: 18px; font-size: 11px; color: var(--text-dim); }
+.about-dialog { width: 440px; }
+.about-body { justify-items: center; text-align: center; padding-top: 22px; }
+.about-icon { width: 64px; height: 64px; }
+.about-name { font-size: 18px; font-weight: 600; color: var(--text-hi); }
+.about-body p { margin: 0; line-height: 1.5; }
+.notice { text-align: left; background: #1b1b1b; border: 1px solid var(--line-2); border-left: 3px solid var(--accent); border-radius: 4px; padding: 10px 12px; display: grid; gap: 6px; }
+.notice b { color: var(--text-hi); }
 
 #ctx { position: fixed; z-index: 60; min-width: 160px; background: #2a2a2a; border: 1px solid #3c3c3c; border-radius: 6px; padding: 4px; box-shadow: 0 8px 24px rgba(0,0,0,.5); }
 #ctx div { padding: 6px 12px; border-radius: 4px; cursor: pointer; }
