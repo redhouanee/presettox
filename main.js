@@ -40,6 +40,10 @@ async function sendPaths(paths) {
   win.webContents.send('open-files', await readMany(paths));
 }
 
+// Taskbar identity: must match the AppUserModelID of the installer's shortcuts,
+// so Windows groups the window under the Presettox icon (not Electron's).
+if (process.platform === 'win32') app.setAppUserModelId('com.presettox.app');
+
 const gotLock = app.requestSingleInstanceLock();
 if (!gotLock) app.quit();
 app.on('second-instance', (_e, argv) => {
@@ -55,7 +59,8 @@ function createWindow() {
     minHeight: 660,
     backgroundColor: '#1a1a1a',
     title: 'Presettox',
-    icon: path.join(__dirname, 'build', 'icon.ico'),
+    // Packaged: Windows takes the icon embedded in Presettox.exe. In dev, electron.exe has Electron's icon.
+    icon: app.isPackaged ? undefined : path.join(__dirname, 'build', 'icon.ico'),
     titleBarStyle: 'hidden',
     titleBarOverlay: { color: '#1a1a1a', symbolColor: '#b8b8b8', height: 40 },
     webPreferences: {

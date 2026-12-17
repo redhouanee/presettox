@@ -80,8 +80,8 @@ Source: "..\samples\*.dng"; DestDir: "{app}\samples"; Flags: ignoreversion; Task
 Source: "..\samples\*.xmp"; DestDir: "{app}\samples"; Flags: ignoreversion; Tasks: samples
 
 [Icons]
-Name: "{autoprograms}\{#AppName}"; Filename: "{app}\{#AppExe}"
-Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExe}"; Tasks: desktopicon
+Name: "{autoprograms}\{#AppName}"; Filename: "{app}\{#AppExe}"; AppUserModelID: "com.presettox.app"
+Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExe}"; AppUserModelID: "com.presettox.app"; Tasks: desktopicon
 
 [Registry]
 ; "Open with Presettox" (adds Presettox to the Open with list; does not change your default apps)
