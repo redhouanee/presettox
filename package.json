@@ -1,0 +1,42 @@
+{
+  "name": "presettox",
+  "productName": "Presettox",
+  "version": "1.0.0",
+  "description": "Apply Lightroom mobile presets (DNG / XMP) to photos on Windows",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable",
+    "assets": "electron build/make-assets.js",
+    "setup": "electron-builder --win dir && iscc installer/presettox.iss"
+  },
+  "build": {
+    "appId": "com.presettox.app",
+    "productName": "Presettox",
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "build/icon.ico"
+    ],
+    "win": {
+      "target": [
+        "portable",
+        "dir"
+      ],
+      "icon": "build/icon.ico"
+    },
+    "portable": {
+      "artifactName": "Presettox-${version}-portable.exe"
+    },
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "author": "Presettox"
+}

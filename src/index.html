@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+  <title>Presettox</title>
+  <link rel="icon" href="icon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header id="topbar">
+      <div class="brand"><span class="logo"><img src="icon.svg" alt="" /></span><span class="brand-name">Presettox</span><span class="module">Develop</span></div>
+      <div class="top-actions">
+        <button class="btn" id="btn-import-photos" title="Import photos (Ctrl+O)">
+          <svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z M4 15l4-4 4 4 3-3 5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Photos</button>
+        <button class="btn" id="btn-import-presets" title="Import DNG / XMP presets (Ctrl+P)">
+          <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Presets</button>
+        <button class="btn primary" id="btn-export" title="Export (Ctrl+E)">
+          <svg viewBox="0 0 24 24"><path d="M12 15V3m0 0L8 7m4-4l4 4M5 13v6h14v-6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Export</button>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- LEFT: presets -->
+      <aside id="left" class="side">
+        <div class="panel-head">
+          <span>Presets</span>
+          <div class="head-actions">
+            <button class="icon-btn" id="btn-preset-folder" title="Import a folder of presets">
+              <svg viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v11H3z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+            <button class="icon-btn" id="btn-preset-add" title="Import preset files">
+              <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+          </div>
+        </div>
+        <div class="search"><input id="preset-search" type="search" placeholder="Search presets" /></div>
+        <div id="preset-list" class="scroll"></div>
+        <div class="amount">
+          <div class="slider-row" id="amount-row">
+            <label>Amount</label><input class="val" id="amount-val" value="100" /><input type="range" id="amount" min="0" max="200" step="1" value="100" />
+          </div>
+        </div>
+      </aside>
+
+      <!-- CENTER: image -->
+      <section id="center">
+        <div id="stage">
+          <canvas id="view"></canvas>
+          <div id="split-handle" hidden><div class="knob"></div></div>
+          <div id="tag-before" class="tag" hidden>Before</div>
+          <div id="tag-after" class="tag" hidden>After</div>
+          <div id="hover-tag" class="tag hover" hidden></div>
+          <div id="empty">
+            <div class="empty-card">
+              <svg viewBox="0 0 64 64"><rect x="8" y="14" width="48" height="36" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 42l14-12 12 10 8-6 14 12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="44" cy="25" r="4" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+              <h2>Drop photos and presets here</h2>
+              <p>Photos: JPG, PNG, WEBP, phone DNG &nbsp;·&nbsp; Presets: Lightroom mobile <b>.dng</b>, <b>.xmp</b>, <b>.lrtemplate</b></p>
+              <div class="empty-actions">
+                <button class="btn primary" id="empty-photos">Import photos</button>
+                <button class="btn" id="empty-presets">Import presets</button>
+              </div>
+            </div>
+          </div>
+          <div id="drop-overlay" hidden><div>Drop to import</div></div>
+        </div>
+        <div id="toolbar">
+          <div class="seg" id="view-modes">
+            <button data-mode="loupe" class="on" title="Edited (Loupe)">
+              <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+            <button data-mode="split" title="Before / After split (Y)">
+              <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 5v14" stroke="currentColor" stroke-width="1.6"/><path d="M4 5h8v14H4z" fill="currentColor" opacity=".35"/></svg></button>
+            <button data-mode="side" title="Before / After side by side (Shift+Y)">
+              <svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="8.5" height="12" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="13" y="6" width="8.5" height="12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+          </div>
+          <button class="tbtn" id="btn-before" title="Hold to see the original (\)">Before</button>
+          <div class="spacer"></div>
+          <span id="photo-info" class="muted"></span>
+          <div class="spacer"></div>
+          <button class="tbtn" id="btn-sync" title="Copy this photo's preset and edits to every photo">Sync to all</button>
+          <button class="tbtn" id="btn-reset" title="Remove preset and edits from this photo">Reset</button>
+        </div>
+      </section>
+
+      <!-- RIGHT: histogram + edit panels -->
+      <aside id="right" class="side">
+        <div class="histo-wrap"><canvas id="histogram" width="300" height="110"></canvas><div id="histo-info" class="muted"></div></div>
+        <div class="applied" id="applied"><span class="muted">Preset</span><b id="applied-name">None</b></div>
+        <div id="panels" class="scroll"></div>
+      </aside>
+    </main>
+
+    <footer id="filmstrip">
+      <div class="film-head"><span id="film-count">No photos</span></div>
+      <div id="film" class="film"></div>
+    </footer>
+  </div>
+
+  <!-- Export dialog -->
+  <div id="modal" hidden>
+    <div class="dialog">
+      <div class="dialog-head">Export</div>
+      <div class="dialog-body">
+        <div class="field"><label>Photos</label>
+          <select id="ex-scope"><option value="current">Current photo</option><option value="all">All photos</option></select></div>
+        <div class="field"><label>Format</label>
+          <select id="ex-format"><option value="image/jpeg">JPEG</option><option value="image/png">PNG</option><option value="image/webp">WEBP</option></select></div>
+        <div class="field" id="ex-quality-field"><label>Quality <span id="ex-quality-val">92</span></label>
+          <input type="range" id="ex-quality" min="50" max="100" value="92" /></div>
+        <div class="field"><label>Size</label>
+          <select id="ex-size"><option value="0">Full size</option><option value="4096">Long edge 4096 px</option><option value="2048">Long edge 2048 px</option><option value="1080">Long edge 1080 px (Instagram)</option></select></div>
+        <div class="field"><label>File name suffix</label><input id="ex-suffix" value="_edit" /></div>
+        <div class="field" id="ex-folder-field"><label>Folder</label>
+          <div class="folder"><span id="ex-folder" class="muted">Choose a folder…&lrm;</span><button class="btn" id="ex-choose">Browse</button></div></div>
+        <div id="ex-progress" hidden><div class="bar"><div id="ex-bar"></div></div><span id="ex-status" class="muted"></span></div>
+      </div>
+      <div class="dialog-foot">
+        <button class="btn" id="ex-cancel">Cancel</button>
+        <button class="btn primary" id="ex-go">Export</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="ctx" hidden></div>
+  <div id="toast" hidden></div>
+  <input type="file" id="file-photos" accept="image/*,.dng" multiple hidden />
+  <input type="file" id="file-presets" accept=".dng,.xmp,.lrtemplate" multiple hidden />
+
+  <script src="preset.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
