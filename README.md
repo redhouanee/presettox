@@ -102,4 +102,6 @@ To change the version, edit `version` in `package.json` and `AppVersion` in `ins
 
 © Presettox. All rights reserved.
 
+Photos in the screenshots are from [Unsplash](https://unsplash.com) and used under the [Unsplash License](https://unsplash.com/license).
+
 Presettox is not affiliated with, sponsored or endorsed by Adobe Inc. Adobe and Lightroom are registered trademarks or trademarks of Adobe Inc. in the United States and/or other countries. All other trademarks belong to their owners.
